@@ -1,0 +1,15 @@
+name: Release checks
+on:
+  push:
+    branches: ['release/**']
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  checks:
+    name: OTA compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sleep 20
+      - run: test ! -f native.flag
